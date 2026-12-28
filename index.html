@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Suresh Pariyar — Concept Artist &amp; Game Designer</title>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2)}@font-face{font-family:Space;src:url(space.woff2)}
+:root{color-scheme:dark;--lime:#c7ff3d;--pad:6vw;--edge:5.7vh;--dark:#050913}
+*{box-sizing:border-box}body{margin:0;background:var(--dark);color:#f6f7fc;font:18px/1.55 Space,Arial,sans-serif;overflow:hidden}
+button,a{cursor:pointer;font:inherit;color:inherit;background:none;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:.8em;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+button:hover,a:hover{color:var(--lime)}
+svg{flex:none;fill:currentColor}
+small,.tiny{font:12px/1.4 Space,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.15em}
+#track{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;isolation:isolate}
+#track::-webkit-scrollbar{display:none}
+section{position:relative;min-width:0;flex:0 0 100%;display:flex;align-items:center;padding:0 var(--pad)}
+.scene{position:absolute;inset:0 -14vw;mask-image:linear-gradient(90deg,transparent,#000 21.875%,#000 78.125%,transparent);z-index:-1;background:#050913;overflow:hidden}
+.scene:before,.scene:after{content:"";position:absolute;inset:0}
+#cover .scene{background:radial-gradient(ellipse 48% 85% at 70% -10%,#168ad1,#071d41 60%,#040810)}
+#cover .scene:before{background:url(art0.jpg) center center/100% auto no-repeat;inset:auto;width:var(--size);height:calc(var(--size)*1.7731);--size:min(111vw,201vh);left:67.5%;top:52%;transform:translate(-47%,-59%);mask-image:linear-gradient(transparent 37%,black 46%,black 80%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 86%,transparent);mask-composite:intersect}
+#cover .scene:after{background:linear-gradient(90deg,#040810 10%,#040810bf 30%,transparent 58%),linear-gradient(0deg,#030811cc,transparent 25%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.logo{position:absolute;top:var(--edge);left:var(--pad);color:var(--lime);width:64px;height:auto}
+.index{position:fixed;top:var(--edge);right:var(--pad);height:38px;font-size:14px;letter-spacing:.04em;text-shadow:0 1px 6px #000}
+.index svg{color:var(--lime);width:17px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal min(10.45vw,18vh)/.84 Archivo,Arial,sans-serif;letter-spacing:-.086em;margin-left:-.052em;text-transform:uppercase}
+h1{font-size:min(10.75vw,18.8vh)}
+h1 i{display:inline-block;width:.16em;height:.16em;background:var(--lime);border-radius:50%;margin-left:.059em}
+.role{font-size:clamp(16px,1.7vw,30px);letter-spacing:-.035em;display:flex;gap:.7em;align-items:center;margin-top:3.5vh}
+.role:before{content:"";width:1.65em;height:2px;background:var(--lime)}
+.explore{position:absolute;bottom:var(--edge);left:var(--pad);gap:17px}
+.round{display:grid;place-items:center;border-radius:50%;width:54px;height:54px;background:var(--lime);color:#060913;transition:transform .25s}
+button:hover .round{transform:translateX(5px)}
+.round svg{width:24px}
+#progress{display:flex;align-items:center;gap:15px;position:fixed;right:var(--pad);bottom:var(--edge);height:54px;font:14px Space;letter-spacing:.08em}
+#progress span{color:#c5ccd9}#progress button{width:clamp(80px,10vw,170px);height:36px;position:relative;touch-action:none}
+#progress button:before,#progress i{content:"";height:2px;width:100%;background:#ffffff55;position:absolute;left:0}
+#progress i{background:var(--lime);transform-origin:left;transform:scaleX(.1667)}
+#flight .scene{background:linear-gradient(90deg,#040a18 6%,#050c20 28%,transparent 60%),linear-gradient(0deg,#040811,transparent 28%),url(art1.png) 100% 47%/65% auto no-repeat,#123abe}
+#katana .scene{background:linear-gradient(0deg,#0a0512 4%,transparent 35%),linear-gradient(90deg,#070811 33%,transparent 72%),linear-gradient(#0a0816 0%,transparent 30%),url(art2.jpg) 58% center/cover}
+#novel .scene{background:linear-gradient(0deg,#120e11 1%,transparent 32%),linear-gradient(90deg,#0b0c13 35%,transparent 72%),linear-gradient(#161319 0%,transparent 27%),url(art4.png) 87% 48%/auto 115% no-repeat,#f9f9f9}
+#references .scene{background:radial-gradient(ellipse at 75% 46%,#295389,#040913 62%)}
+#bio{clip-path:inset(0 0 0 -14vw);}#bio .scene{right:0;mask-image:linear-gradient(90deg,transparent,#000 24%);background:linear-gradient(90deg,#050913 27%,transparent 68%),linear-gradient(0deg,#040811 0%,transparent 30%,#07112377),url(art7.jpg) 94% 42%/68% auto no-repeat,#0b1b33}
+.copy{position:relative}
+.copy small{display:block;color:var(--lime);margin-bottom:3vh}
+.copy h2{font-size:min(8.3vw,15vh)}
+.copy p{margin:3vh 0 0;max-width:36ch;font-size:clamp(16px,1.35vw,22px)}
+.line{border-bottom:1px solid var(--lime);padding:8px 0;margin-top:3vh;font-size:16px;margin-right:20px}
+.line:after{content:"↗";font-family:Arial;color:var(--lime)}
+#katana h2{font-style:italic;transform:skewX(-4deg);color:#fff8a2}
+#novel h2{font:italic normal min(9.2vw,17vh)/1 Georgia;text-transform:none;letter-spacing:-.07em}
+#references h2{font-size:min(6.8vw,13vh)}
+.stack{grid-template:100% / 100%;position:absolute;right:10%;width:43%;height:62%;pointer-events:none;display:grid;place-items:center}
+.stack img{grid-area:1/1;width:51%;height:100%;min-height:0;object-fit:cover;box-shadow:0 12px 32px #0006;transform:rotate(-12deg) translateX(-35%)}
+.stack img:nth-child(2){transform:rotate(11deg) translateX(41%)}
+.stack img:last-child{transform:rotate(-2deg)}
+dialog{width:min(760px,94vw);color:white;background:#0c111c;border:1px solid #ffffff24;padding:0;max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#010610d9;backdrop-filter:blur(12px)}
+article{padding:0 7% 7%}
+.close{position:sticky;top:0;background:#0c111c;display:flex;justify-content:flex-end;padding:15px 5%;z-index:1}
+.close button{font-size:15px}.close b{font:26px Arial;color:var(--lime)}
+article h2{font-size:clamp(25px,5.2vw,70px);overflow-wrap:anywhere;line-height:1;letter-spacing:-.065em;text-wrap:balance;margin:0 0 20px}
+article h3{margin:26px 0 8px}article p{margin:15px 0 0;color:#d4dbe4;font:17px/1.65 Space,sans-serif}
+article small{color:var(--lime)}
+#menu button{display:flex;width:100%;border-top:1px solid #ffffff2d;padding:1.8vh 0;font-size:clamp(18px,3.6vh,32px);text-align:left}
+#menu button:after{content:"→";margin-left:auto}
+#menu button small{width:28px}
+#viewer img{width:100%;height:58dvh;object-fit:contain;display:block;margin-bottom:16px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.controls button{font:28px Arial;padding:6px}
+@media(max-aspect-ratio:1/1){
+:root{--pad:7vw;--edge:4dvh}
+.logo{width:51px}
+section{align-items:flex-end;padding-bottom:16dvh}#bio .scene{right:0}
+#cover{padding-bottom:20dvh}
+#cover .scene:before{--size:min(161vw,104dvh);left:55%;top:29%}
+#cover .scene:after{background:linear-gradient(0deg,#040810 0%,#04081088 33%,transparent 61%)}
+h1{font-size:min(17.6vw,14dvh)}.role{margin-top:2.5vh;font-size:clamp(15px,4.25vw,23px)}
+.explore{gap:10px}.round{width:42px;height:42px}.tiny{font-size:10px;letter-spacing:.08em}
+#progress{gap:9px;height:42px;font-size:12px}#progress button{width:15vw}
+.copy h2,#references h2{font-size:13.5vw}#novel h2{font-size:16vw}
+.copy p{font-size:16px;max-width:29ch;margin-top:1.8vh}.copy small{font-size:10px;margin-bottom:14px}
+.line{margin:1.5vh 13px 0 0;font-size:14px}
+#flight .scene,#katana .scene,#novel .scene,#bio .scene{background:#050913}
+#flight .scene:before{background:url(art1.png) center 42%/cover}
+#katana .scene:before{background:url(art2.jpg) center 15%/auto 65% no-repeat}
+#novel .scene:before{background:url(art4.png) center 5%/cover}
+#bio .scene:before{background:url(art7.jpg) center 20%/cover}
+section:not(#cover) .scene:after{background:linear-gradient(#050913aa,transparent 19%,transparent 32%,#050913ed 64%,#050913 90%)}
+.stack{right:20%;width:60%;height:33%;top:14%}
+}
+@media(max-height:550px) and (orientation:landscape){:root{--edge:3vh}.logo{width:43px}.role{font-size:14px}.round,#progress{height:36px}.round{width:36px}.copy p{font-size:14px;margin:6px 0}.copy h2{font-size:12vh}.line{margin-top:2px;padding:3px 0;font-size:14px}.copy small{font-size:10px;margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:370px){.tiny{font-size:9px}.round{height:34px;width:34px}#progress{height:34px;gap:6px}.line{margin-right:8px}.copy p{font-size:14px}.role{font-size:14px}}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:4/3){#flight .scene{background-size:auto,auto,80% auto,auto;background-position:center,center,150% 47%,center}}
+@media(max-aspect-ratio:1/1){#bio .scene:before{background-position:65% 28%}}
+</style></head>
+<body>
+<main id="track" aria-label="Horizontal portfolio" tabindex="0">
+<section id="cover">
+<div class="scene"><canvas aria-hidden="true"></canvas></div>
+<svg class="logo" viewBox="0 0 80 43" aria-label="SP"><path d="M12 2H45L40 11H17L15 16H38L25 41H0L5 32H20L23 25H0ZM49 2H80L66 29H46L40 41H29ZM54 11L49 20H60L65 11Z" fill-rule="evenodd"/></svg>
+<div><h1>Suresh<br>Pariyar<i></i></h1><p class="role">Concept Artist &amp; Game Designer</p></div>
+<button class="explore tiny" data-go="1"><span class="round"><svg viewBox="0 0 24 24"><path d="M2 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>Scroll to explore</button>
+</section>
+<section id="flight"><div class="scene"></div><div class="copy"><small>Mobile game　 /　 Art &amp; UI</small><h2>Fantasy<br>Flyer</h2><p>How do you keep a small plane in sight against a whole island on a phone screen?</p><button class="line" data-open="fantasy-flyer">Project story</button></div></section>
+<section id="katana"><div class="scene"></div><div class="copy"><small>Concept art　 /　 Storyboards</small><h2>Overdrive<br>Katana</h2><p>One broken metro bridge, a city in the rain and the first glimpse of Sarah Howlett.</p><button class="line" data-open="overdrive-katana">Project story</button></div></section>
+<section id="novel"><div class="scene"></div><div class="copy"><small>Graphic novel　 /　 In development</small><h2>Kathmandu</h2><p>What happens when the person who left home is remembered differently by everyone waiting for them?</p><button class="line" data-open="kathmandu">Story notes</button></div></section>
+<section id="references"><div class="scene"></div><div class="stack" aria-hidden="true"><img src="art6.png" alt=""><img src="art3.png" alt=""><img src="art5.jpg" alt=""></div><div class="copy"><small>Visual research　 /　 08 images</small><h2>Reference<br>board</h2><p>Colour, composition and movement. A look at the reference images behind this draft.</p><button class="line" data-open="viewer">View all eight</button></div></section>
+<section id="bio"><div class="scene"></div><div class="copy"><small>Delhi, India　 /　 About me</small><h2>Pariyar</h2><p>I’m Suresh, a concept artist and game designer with roots in Nepal. I work on illustrations, game interfaces and the stories behind them.</p><button class="line" data-open="about">My story</button><button class="line" data-open="learn">Teaching plans</button><br><a class="line" href="https://pariyar.artstation.com/">ArtStation</a><a class="line" href="https://www.linkedin.com/in/sureshpariyar">LinkedIn</a></div>
+<button class="explore tiny" data-go="0">← Back to start</button></section>
+</main>
+<button class="index" data-open="menu"><svg viewBox="0 0 16 16"><path d="M0 0h6v6H0zm10 0h6v6h-6zM0 10h6v6H0zm10 0h6v6h-6z"/></svg>Index</button>
+<div id="progress"><output>01</output><button aria-label="Jump along the portfolio"><i></i></button><span>06</span></div>
+<dialog aria-label="Portfolio details">
+<div class="close"><button autofocus>Close <b>×</b></button></div>
+<article id="menu" hidden><h2>Index</h2></article>
+<article id="viewer" hidden><img alt=""><div class="controls"><button aria-label="Previous reference">←</button><small></small><button aria-label="Next reference">→</button></div></article>
+<article hidden id="fantasy-flyer"><h2>Fantasy Flyer</h2><small>Mobile flying game     /     Visual development, game UI/UX and store artwork</small><p>I wanted the player to see the plane first, the next ring second and the landscape just in time to enjoy the view.</p><h3>Making the course easy to follow</h3><p>Orange and white stand out against turquoise water and a clear blue sky. The tricky moment comes when the plane banks in front of a cliff. I kept the terrain in broad blocks of colour and explored lighter backgrounds wherever the wings started to disappear.</p><h3>Giving each screen a job</h3><p>On the home screen, I wanted the aircraft to feel like a model on a display stand. A slight view from above shows the wings clearly. A quiet background leaves room for the player to inspect the plane and choose a mission.</p><p>Once the flight begins, the course takes priority. I kept the gameplay display focused on the active objective. A time trial asks the player to watch the clock. A no-miss run makes the next ring the most important thing on screen.</p><h3>Drawing three upgrades</h3><p>Engine, boost and handling all affect how the aircraft feels. The challenge was to make their icons distinct in plain white at a small size. I explored pistons and turbochargers for the engine, a canister with a lightning bolt for boost and a control yoke for handling.</p><h3>Showing a centre pass in one frame</h3><p>For the store artwork, I explored a three-quarter view of the aircraft flying towards the camera. The rings line up behind it, tracing the route it has just flown. I kept the cliffs, forest and water connected to the landscape and left the lower-left corner open for the headline.</p></article><article hidden id="overdrive-katana"><h2>Overdrive Katana</h2><small>Collaborative game project     /     Concept art and storyboard planning</small><p>How small can Sarah be in the frame before we lose her in the rain?</p><p>Overdrive Katana is a cyberpunk hack-and-slash game I’m working on with a team. My focus is concept art. For the opening chapter, I broke the story into scenes to explore through illustrations and storyboards.</p><h3>The opening shot</h3><p>Sarah Howlett stands on a collapsed metro bridge. Rain cuts diagonally across the frame. Steam rises from hot steel, and neon light hangs in the distance. I want the broken span to tell you how large the city is, then lead your eye back to Sarah.</p><p>The next decision is when to move closer. Stay wide and Sarah is one person in a ruined city. Move in as she receives her orders and the scene becomes about what she’ll do next. That shift is what I’m looking for when I plan the panels.</p></article><article hidden id="kathmandu"><h2>A graphic novel set in Kathmandu</h2><small>Personal project     /     Writing and visual storytelling</small><p>What happens when the person who left home is remembered differently by everyone waiting for them? I’m exploring that question through a family’s experience of conflict and migration in Nepal.</p><p>I keep coming back to the voice of the storyteller. One possibility is a travelling musician, a gaine dai, who carries stories from place to place. Another is someone inside the family. What would each of them remember about the same day? What would each leave out?</p><p>I’m keeping both possibilities open as I develop the story. I’d like to publish it as a complete graphic novel in Nepali and English.</p></article><article hidden id="about"><h2>About me</h2><p>If the only thing that feels wrong in a painting is the edge of a cloud, I want to fix that edge and leave the rest of the sky alone.</p><p>I’m Suresh Pariyar, a concept artist and game designer based in Delhi. I work in 2D art, illustration and game UI/UX. I like the point in a project when a drawing starts to answer a question about how the game will play.</p><h3>How games shaped my work</h3><p>I’ve worked on hyper-casual games, card games, racing titles and online role-playing games. At Threye Interactive, my work has included 2D art and concept design for aviation projects, along with interface work for interactive simulations.</p><p>In a flying game, the player has to spot the next checkpoint while the landscape is moving. I can paint a beautiful mountain range and still have a problem if the wing disappears against it. Sometimes the most useful thing I can do is lighten the mountain.</p><h3>What I look for in a drawing</h3><p>I pay attention to where my eye goes first and what I notice a second later. In a game, that second glance might tell me how to line up a turn. In a comic, it might be the moment I notice someone standing alone on a bridge.</p><p>That’s why I keep coming back to both concept art and interface design. The decisions happen at very different scales, but I’m still arranging shapes so someone can find what matters.</p><h3>Outside the studio</h3><p>My other projects usually involve a tape measure. I’m planning an XSR155-inspired rebuild of a 2012 Yamaha R15 V2 and working through the layout of a compact camper in a Maruti Gypsy. The drawings get very practical when I have to work out where my feet will go.</p><p>My roots in Nepal also find their way into my personal work. I’m developing a graphic novel set in Kathmandu, with the aim of telling the story in both Nepali and English.</p></article><article hidden id="learn"><h2>Learn with me</h2><p>I want to put two versions of a sketch side by side and show you exactly why I changed my mind.</p><h3>Courses</h3><p>I’m planning a free Sunday concept art course for five or six students. Over a year we’d move from pencil sketches to digital painting. I’d like each student to design a character and a setting, then bring them together in one illustration.</p><h3>Vlogs and process notes</h3><p>I’m also planning short breakdowns of my work in illustration, traditional art, game UI and game design. I’d like to take one small problem at a time, such as how to make three similar upgrades easy to tell apart, or how to teach a game mechanic through a picture.</p></article>
+</dialog>
+<script>
+const $=s=>document.querySelector(s),track=$('#track'), modal=$('dialog'),names=['Suresh Pariyar','Fantasy Flyer','Overdrive Katana','Kathmandu','Reference board','About & contact'];
+const pictures=['art0.jpg','art1.png','art2.jpg','art3.png','art4.png','art5.jpg','art6.png','art7.jpg'];
+const descriptions=['An astronaut under a glowing game over prompt','A jet climbing through bands of light','Figures flying through bright comic lettering','A yellow burst with a silhouetted figure','A paintbrush full of stars','A figure tumbling through a blue shape','An eye peering through torn blue paper','Summer clouds seen through a window'];
+let current=0,pic=0;
+const num=n=>String(n+1).padStart(2,'0');
+names.forEach((name,i)=>{let b=document.createElement('button');b.dataset.go=i;b.innerHTML='<small>'+num(i)+'</small>'+name;$('#menu').append(b)});
+function imageAt(i){
+ pic=(i+pictures.length)%pictures.length;
+ $('#viewer img').src=pictures[pic];$('#viewer img').alt=descriptions[pic];
+ $('#viewer small').textContent='Reference　'+num(pic)+' / 08';
+}
+$('.controls button').onclick=()=>imageAt(pic-1);
+$('.controls button:last-child').onclick=()=>imageAt(pic+1);
+const go=i=>{
+ if(modal.open)modal.close();
+ current=Math.min(Math.max(i,0),names.length-1);
+ track.scrollTo({left:current*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go!=null)go(+b.dataset.go);
+ if(b.dataset.open){
+  for(let a of modal.querySelectorAll('article'))a.hidden=a.id!==b.dataset.open;
+  if(b.dataset.open==='viewer')imageAt(0);
+  modal.showModal();modal.scrollTop=0;
+ }
+});
+$('.close button').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+track.addEventListener('scroll',()=>{
+ const x=track.scrollLeft/track.clientWidth;
+ current=Math.max(0,Math.min(5,Math.round(x)));
+ $('output').textContent=num(current);
+ $('#progress i').style.transform='scaleX('+((1+x)/6)+')'
+});
+track.addEventListener('wheel',e=>{
+ if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+ e.preventDefault();track.scrollLeft+=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?track.clientWidth:1)
+},{passive:false});
+$('#progress button').onclick=e=>{
+ const r=e.currentTarget.getBoundingClientRect();
+ go(e.detail?Math.floor(6*(e.clientX-r.left)/r.width):(current+1)%6)
+};
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey)return;
+ let step=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+ if(modal.open){if(!$('#viewer').hidden&&step)imageAt(pic+step);return}
+ if(step||['Home','End'].includes(e.key)){e.preventDefault();go(step?current+step:e.key==='Home'?0:5)}
+});
+const sky=$('canvas'),ctx=sky.getContext('2d');
+function stars(){
+ sky.width=sky.clientWidth*2;sky.height=sky.clientHeight*2;
+ let seed=5;
+ const random=()=>((seed=seed*16807%2147483647)/2147483647);
+ for(let i=0;i<sky.width*sky.height/4600;i++){
+  const x=random(),y=random();
+  if(Math.abs(x-.68)<.15&&y>.31&&y<.8)continue;
+  ctx.fillStyle='rgba(220,240,255,'+(.07+.68*random()**3)+')';
+  ctx.beginPath();ctx.arc(x*sky.width,y*sky.height,.45+random()**4*1.8,0,2*Math.PI);ctx.fill()
+ }
+}
+stars();window.addEventListener('resize',()=>{track.scrollLeft=current*track.clientWidth;stars()});
+</script></body></html>

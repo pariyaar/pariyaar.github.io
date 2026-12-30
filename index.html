@@ -261,7 +261,7 @@ modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 track.addEventListener('scroll',()=>{
  const x=track.scrollLeft/track.clientWidth;
  current=Math.max(0,Math.min(names.length-1,Math.round(x)));
- $('output').textContent=num(current);
+ $('#progress output').textContent=num(current);
  $('#progress i').style.transform='scaleX('+((1+x)/names.length)+')'
 });
 track.addEventListener('wheel',e=>{

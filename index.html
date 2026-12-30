@@ -68,9 +68,20 @@ article small{color:var(--lime)}
 #menu button:after{content:"→";margin-left:auto}
 #menu button small{width:28px}
 #viewer img{width:100%;height:58dvh;object-fit:contain;display:block;margin-bottom:16px}
-#sketchbook .paper{margin:0;background:#f1ebdf;box-shadow:inset 8px 0 12px #211c2129;padding:12px 14px 12px 22px;transform-origin:left center}
-#sketchbook img{width:100%;height:50dvh;display:block;object-fit:contain}
-#sketchbook figcaption{color:#243043;text-align:center;font-size:14px;padding-top:8px}
+#sketchbook .spread{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));perspective:1400px;isolation:isolate;padding-bottom:4px}
+#sketchbook .spread:before{content:"";position:absolute;inset:-9px -13px -12px;border-radius:15px 12px 10px 14px;background:linear-gradient(120deg,#986c50,#66402d 55%,#4f3025);box-shadow:0 18px 38px #000a,inset 0 0 0 2px #3a251d;z-index:-1}
+#sketchbook .paper{--gutter:to right;position:relative;min-width:0;min-height:0;margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:clamp(8px,1.4vw,23px);height:clamp(100px,49dvh,540px);color:#4c3525;background:linear-gradient(var(--gutter),#4d301f61,transparent 15%,transparent 86%,#88582c49),linear-gradient(135deg,#cfaa7d,#e1c69d 44%,#c9ab80),url(sketchbook/paper-grain.webp);background-blend-mode:multiply,multiply,normal;box-shadow:inset 0 0 23px #71462636,0 2px #a18059,0 4px #b89a72,0 6px #957455;border-radius:3px 6px 4px 3px;overflow:hidden}
+#sketchbook .paper.left{--gutter:to left}
+#sketchbook .paper[hidden]{display:none}
+#sketchbook img{width:100%;height:100%;min-height:0;display:block;object-fit:contain}
+#sketchbook .paper a{justify-content:center;margin:0;color:inherit;font:clamp(10px,1.28vw,14px)/1.15 Georgia,serif;text-align:center}
+#sketchbook .blank-page{place-items:center;font:italic clamp(14px,2vw,24px) Georgia,serif}
+#sketchbook .leaf{position:absolute;top:0;width:50%;z-index:2;transform-style:preserve-3d;pointer-events:none}
+#sketchbook .leaf.forward{left:50%;transform-origin:left center}
+#sketchbook .leaf.backward{left:0;transform-origin:right center}
+#sketchbook .leaf .paper{position:absolute;inset:0;backface-visibility:hidden}
+#sketchbook .leaf .paper:nth-child(2){transform:rotateY(180deg)}
+#sketchbook .controls button:disabled{opacity:.35;cursor:default}
 #sketchbook .controls{margin-top:10px}
 .controls{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .controls button{font:28px Arial;padding:6px}
@@ -102,18 +113,17 @@ section:not(#cover) .scene:after{background:linear-gradient(#050913aa,transparen
 @media(max-aspect-ratio:1/1){#bio .scene:before{background-position:65% 28%}}
 
 #sketchbook{justify-content:space-between;gap:3vw}
-#sketchbook .scene{background:radial-gradient(ellipse at 66% 40%,#243b58,#0b1220 72%)}
+#sketchbook .scene{background:radial-gradient(ellipse at 66% 40%,#5a3d2f,#171511 67%,#090d16)}
 #sketchbook .copy h2{font-size:min(6.5vw,13vh)}
 #sketchbook .book{width:min(47vw,660px);min-width:0}
-#sketchbook .paper{border-radius:3px 9px 9px 3px;box-shadow:inset 8px 0 12px #211c2129,4px 5px 0 #b7ad9c,8px 9px 0 #6e675c,0 20px 40px #0007}
-#sketchbook .controls a{font-size:clamp(12px,2.9vw,15px)}
+#sketchbook .controls output{font-size:clamp(12px,2.9vw,15px);color:#e4c99d}
 @media(max-aspect-ratio:1/1){
  #sketchbook{flex-direction:column;align-items:stretch;justify-content:center;gap:2dvh;padding-bottom:2dvh}
  #sketchbook .copy h2{font-size:min(13vw,10dvh)}
  #sketchbook .book{width:100%}
- #sketchbook img{height:clamp(100px,43dvh,420px)}
+ #sketchbook .paper{height:clamp(100px,min(65vw,43dvh),420px)}
 }
-@media(max-height:550px) and (orientation:landscape){#sketchbook img{height:42dvh}}
+@media(max-height:550px) and (orientation:landscape){#sketchbook .paper{height:42dvh}}
 </style></head>
 <body>
 <main id="track" aria-label="Horizontal portfolio" tabindex="0">
@@ -131,10 +141,10 @@ section:not(#cover) .scene:after{background:linear-gradient(#050913aa,transparen
  <div class="scene"></div>
  <div class="copy"><small>Selected work</small><h2 id="sketch-title">Sketchbook</h2></div>
  <div class="book" tabindex="0" aria-label="Use left and right arrow keys to turn the pages">
- <figure class="paper"><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+ <div class="spread"></div>
  <div class="controls">
   <button type="button" aria-label="Previous sketchbook page">←</button>
-  <a href="https://pariyar.artstation.com/">View on ArtStation ↗</a>
+  <output aria-live="polite"></output>
   <button type="button" aria-label="Next sketchbook page">→</button>
  </div>
  </div>
@@ -169,28 +179,67 @@ $('#viewer .controls button:last-child').onclick=()=>imageAt(pic+1);
 const book=$('#sketchbook');
 const sketchTitles=[...Array(6).fill('Life sketches'),'Portrait','Street artist','Original character','Interior room design','Cave'];
 const sketchProjects=[...Array(6).fill('zD6Q8w'),'o2yBRB','6bZdYr','03ZkJ5','YK8lNb','6bvvnx'];
-let sketchPage=0, pageTurn;
-function turnSketchbook(step){
- sketchPage=(sketchPage+step+sketchTitles.length)%sketchTitles.length;
- const title=sketchTitles[sketchPage];
- book.querySelector('img').src='sketchbook/'+(sketchPage+1)+'.webp';
- book.querySelector('img').alt=title+' by Suresh Pariyar';
- book.querySelector('figcaption').textContent=title+' · '+(sketchPage+1)+' / '+sketchTitles.length;
- book.querySelector('a').href='https://www.artstation.com/artwork/'+sketchProjects[sketchPage];
- const paper=book.querySelector('.paper');
- pageTurn?.kill();
- paper.style.removeProperty('transform');
- paper.style.removeProperty('opacity');
- if(step&&window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  pageTurn=gsap.fromTo(paper,
-   {transformPerspective:1100,transformOrigin:step>0?'left center':'right center',rotationY:-step*67,opacity:.45},
-   {rotationY:0,opacity:1,duration:.58,ease:'power3.out',clearProps:'transform,transformOrigin,opacity'}
-  );
+const spread=book.querySelector('.spread');
+const prevSketch=book.querySelector('.controls button');
+const nextSketch=book.querySelector('.controls button:last-child');
+const lastSpread=Math.floor((sketchTitles.length-1)/2);
+let sketchSpread=0, turning=false;
+function sketchLeaf(index, side, decorative=false){
+ const page=document.createElement('figure');
+ page.className='paper '+side;
+ const title=sketchTitles[index];
+ if(!title){
+  page.classList.add('blank-page');
+  page.textContent='End of sketchbook';
+  return page;
  }
+ const img=new Image();
+ img.src='sketchbook/'+(index+1)+'.webp';
+ img.alt=decorative?'':title+' by Suresh Pariyar';
+ const label=document.createElement(decorative?'span':'a');
+ label.textContent=title+' · '+(index+1);
+ if(!decorative)label.href='https://www.artstation.com/artwork/'+sketchProjects[index];
+ page.append(img,label);
+ return page;
 }
-$('#sketchbook .controls button').onclick=()=>turnSketchbook(-1);
-$('#sketchbook .controls button:last-child').onclick=()=>turnSketchbook(1);
-turnSketchbook(0);
+function showSpread(){
+ const first=2*sketchSpread;
+ spread.replaceChildren(sketchLeaf(first,'left'),sketchLeaf(first+1,'right'));
+ prevSketch.disabled=sketchSpread===0;
+ nextSketch.disabled=sketchSpread===lastSpread;
+ book.querySelector('output').textContent=(first+1)+(first+1<sketchTitles.length?'–'+(first+2):'')+' / '+sketchTitles.length;
+}
+function turnSketchbook(step){
+ const target=sketchSpread+step;
+ if(turning||target<0||target>lastSpread)return;
+ const previous=2*sketchSpread;
+ sketchSpread=target;
+ const first=2*target;
+ showSpread();
+ if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ turning=true;
+ const forward=step>0;
+ const covered=spread.children[forward?0:1];
+ const underlay=sketchLeaf(previous+(forward?0:1),forward?'left':'right',true);
+ underlay.setAttribute('aria-hidden','true');
+ covered.replaceWith(underlay);
+ const leaf=document.createElement('div');
+ leaf.className='leaf '+(forward?'forward':'backward');
+ leaf.setAttribute('aria-hidden','true');
+ leaf.append(
+  sketchLeaf(previous+(forward?1:0),forward?'right':'left',true),
+  sketchLeaf(first+(forward?0:1),forward?'left':'right',true)
+ );
+ spread.append(leaf);
+ gsap.to(leaf,{rotationY:forward?-180:180,duration:.82,ease:'power2.inOut',onComplete(){
+  underlay.replaceWith(covered);
+  leaf.remove();
+  turning=false;
+ }});
+}
+prevSketch.onclick=()=>turnSketchbook(-1);
+nextSketch.onclick=()=>turnSketchbook(1);
+showSpread();
 const go=i=>{
  if(modal.open)modal.close();
  current=Math.min(Math.max(i,0),names.length-1);

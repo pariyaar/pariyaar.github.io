@@ -76,11 +76,17 @@ article small{color:var(--lime)}
 #sketchbook img{width:100%;height:100%;min-height:0;display:block;object-fit:contain}
 #sketchbook .paper a{justify-content:center;margin:0;color:inherit;font:clamp(10px,1.28vw,14px)/1.15 Georgia,serif;text-align:center}
 #sketchbook .blank-page{place-items:center;font:italic clamp(14px,2vw,24px) Georgia,serif}
-#sketchbook .leaf{position:absolute;top:0;width:50%;z-index:2;transform-style:preserve-3d;pointer-events:none}
+#sketchbook .leaf{position:absolute;top:0;width:50%;z-index:3;transform-style:preserve-3d;pointer-events:none}
 #sketchbook .leaf.forward{left:50%;transform-origin:left center}
 #sketchbook .leaf.backward{left:0;transform-origin:right center}
-#sketchbook .leaf .paper{position:absolute;inset:0;backface-visibility:hidden}
-#sketchbook .leaf .paper:nth-child(2){transform:rotateY(180deg)}
+#sketchbook .leaf-strip{position:absolute;top:0;transform-style:preserve-3d;transform-origin:left center}
+#sketchbook .leaf-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;background:#c7ae8d}
+#sketchbook .leaf-face.back{transform:rotateY(180deg)}
+#sketchbook .leaf-face .paper{position:absolute;top:0;box-shadow:none}
+#sketchbook .leaf-face:after{content:"";position:absolute;inset:0;background:#4b3426;opacity:var(--shade,0)}
+#sketchbook .spread:after{content:"";position:absolute;top:0;bottom:5px;left:49%;width:2%;pointer-events:none;z-index:2;background:linear-gradient(90deg,transparent,#38271c64 49%,#f8ddae43 51%,transparent)}
+#sketchbook .page-shadow{position:absolute;top:0;bottom:5px;width:50%;left:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#291a1280)}
+#sketchbook .face-caption{align-self:end;text-align:center;font:clamp(10px,1.28vw,14px)/1.15 Georgia,serif}
 #sketchbook .controls button:disabled{opacity:.35;cursor:default}
 #sketchbook .controls{margin-top:10px}
 .controls{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -113,7 +119,9 @@ section:not(#cover) .scene:after{background:linear-gradient(#050913aa,transparen
 @media(max-aspect-ratio:1/1){#bio .scene:before{background-position:65% 28%}}
 
 #sketchbook{justify-content:space-between;gap:3vw}
-#sketchbook .scene{background:radial-gradient(ellipse at 66% 40%,#5a3d2f,#171511 67%,#090d16)}
+#sketchbook .scene{background:radial-gradient(ellipse at 69% -15%,#bc9571 0%,#6c4d39 32%,#201912 63%,#090d16 84%)}
+#sketchbook .spread:before{background:linear-gradient(155deg,#936d4d,#5a3928 65%,#412a20),url(sketchbook/paper-grain.webp);background-blend-mode:multiply}
+#sketchbook .paper{background:linear-gradient(var(--gutter),#412a1a6b,transparent 15%,transparent 80%,#684b343b),linear-gradient(135deg,#f0d7b6,#f1dfc1 50%,#d8bb96),url(sketchbook/paper-grain.webp);background-blend-mode:multiply,multiply,normal}
 #sketchbook .copy h2{font-size:min(6.5vw,13vh)}
 #sketchbook .book{width:min(47vw,660px);min-width:0}
 #sketchbook .controls output{font-size:clamp(12px,2.9vw,15px);color:#e4c99d}
@@ -199,6 +207,7 @@ function sketchLeaf(index, side, decorative=false){
  const label=document.createElement(decorative?'span':'a');
  label.textContent=title+' · '+(index+1);
  if(!decorative)label.href='https://www.artstation.com/artwork/'+sketchProjects[index];
+ else label.className='face-caption';
  page.append(img,label);
  return page;
 }
@@ -208,6 +217,65 @@ function showSpread(){
  prevSketch.disabled=sketchSpread===0;
  nextSketch.disabled=sketchSpread===lastSpread;
  book.querySelector('output').textContent=(first+1)+(first+1<sketchTitles.length?'–'+(first+2):'')+' / '+sketchTitles.length;
+}
+function animateLeaf(front, back, forward, onComplete){
+ const width=spread.clientWidth/2;
+ const height=spread.querySelector('.paper').offsetHeight;
+ const count=18;
+ const slice=width/count;
+ const direction=forward?-1:1;
+ const leaf=document.createElement('div');
+ leaf.className='leaf '+(forward?'forward':'backward');
+ leaf.style.height=height+'px';
+ leaf.setAttribute('aria-hidden','true');
+ const strips=Array.from({length:count},(_,index)=>{
+  const strip=document.createElement('div');
+  strip.className='leaf-strip';
+  strip.style.width=(slice+.45)+'px';
+  strip.style.height=height+'px';
+  for(const [paper,isBack] of [[front,false],[back,true]]){
+   const face=document.createElement('div');
+   face.className=isBack?'leaf-face back':'leaf-face';
+   const page=paper.cloneNode(true);
+   page.style.width=width+'px';
+   page.style.left=-(isBack?count-1-index:index)*slice+'px';
+   face.append(page);
+   strip.append(face);
+  }
+  leaf.append(strip);
+  return strip;
+ });
+ const shadow=document.createElement('div');
+ shadow.className='page-shadow';
+ spread.append(shadow,leaf);
+ const state={progress:0};
+ function draw(){
+  const t=state.progress;
+  const lift=Math.sin(Math.PI*t);
+  const curl=lift*.82;
+  leaf.style.transform='rotateY('+direction*(180*t-24*lift)+'deg)';
+  shadow.style.left=t<.5?(forward?'50%':'0'):(forward?'0':'50%');
+  shadow.style.transform=shadow.style.left==='50%'?'scaleX(-1)':'';
+  shadow.style.opacity=lift*.78;
+  let x=forward?0:width;
+  let z=0;
+  for(let distance=0;distance<count;distance++){
+   const strip=strips[forward?distance:count-1-distance];
+   const angle=curl*distance/(count-1);
+   const dx=slice*Math.cos(angle);
+   const dz=slice*Math.sin(angle);
+   strip.style.transform='translate3d('+(forward?x:x-dx)+'px,0,'+(forward?z:z+dz)+'px) rotateY('+direction*angle+'rad)';
+   strip.style.setProperty('--shade',String(lift*(.04+.27*distance/count)));
+   x+=forward?dx:-dx;
+   z+=dz;
+  }
+ }
+ draw();
+ gsap.to(state,{progress:1,duration:1.12,ease:'sine.inOut',onUpdate:draw,onComplete(){
+  leaf.remove();
+  shadow.remove();
+  onComplete();
+ }});
 }
 function turnSketchbook(step){
  const target=sketchSpread+step;
@@ -223,19 +291,15 @@ function turnSketchbook(step){
  const underlay=sketchLeaf(previous+(forward?0:1),forward?'left':'right',true);
  underlay.setAttribute('aria-hidden','true');
  covered.replaceWith(underlay);
- const leaf=document.createElement('div');
- leaf.className='leaf '+(forward?'forward':'backward');
- leaf.setAttribute('aria-hidden','true');
- leaf.append(
+ animateLeaf(
   sketchLeaf(previous+(forward?1:0),forward?'right':'left',true),
-  sketchLeaf(first+(forward?0:1),forward?'left':'right',true)
+  sketchLeaf(first+(forward?0:1),forward?'left':'right',true),
+  forward,
+  ()=>{
+   underlay.replaceWith(covered);
+   turning=false;
+  }
  );
- spread.append(leaf);
- gsap.to(leaf,{rotationY:forward?-180:180,duration:.82,ease:'power2.inOut',onComplete(){
-  underlay.replaceWith(covered);
-  leaf.remove();
-  turning=false;
- }});
 }
 prevSketch.onclick=()=>turnSketchbook(-1);
 nextSketch.onclick=()=>turnSketchbook(1);
